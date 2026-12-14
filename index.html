@@ -3800,6 +3800,49 @@ function openLb(img){var lb=document.getElementById('lb');document.getElementByI
 function goSchedule(e){e.preventDefault();var h=location.hash||"#/";var t="next";if(h==="#/hospital")t="hosp-info";else if(h==="#/course")t="course-schedule";else if(h!=="#/"&&h!==""){location.hash="#/";}setTimeout(function(){var c=document.getElementById(t);if(c){var y=c.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:"smooth"});}},(t==="next"&&h!=="#/"&&h!=="")?350:0);return false;}
 function goContact(e){e.preventDefault();if(location.hash&&location.hash!=='#/'){location.hash='#/';}setTimeout(function(){var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth'});},50);return false;}
 </script>
+<!-- 오른쪽 빠른 상담 판 (2026-12-14): 큰 PC는 전체 판, 중간 폭은 카톡·블로그 버튼만, 휴대폰은 아래 상담 띠 사용 -->
+<aside class="shq" aria-label="빠른 상담">
+  <div class="shq-tel"><p>수강 상담</p><a href="tel:0312621514">031-262-1514</a><small>평일 09:00~18:00</small><span>전화·카카오톡으로<br>편하게 문의해 주세요</span></div>
+  <div class="shq-sns"><a href="https://open.kakao.com/o/sd4JQ3Ci" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FEE500"/><path fill="#3A1D1D" d="M20 10c-6.4 0-11.5 4-11.5 9 0 3.2 2.1 6 5.3 7.6l-1.1 4.1c-.1.4.3.7.6.5l4.8-3.2c.6.1 1.2.1 1.9.1 6.4 0 11.5-4 11.5-9.1S26.4 10 20 10z"/><text x="20" y="22.4" fill="#FEE500" font-size="7.2" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif">TALK</text></svg><b>카카오톡 상담</b></a><a href="https://blog.naver.com/sjlk72" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#03C75A"/><path fill="#fff" d="M9 11h22a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-7l-4 4-4-4H9a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z"/><text x="20" y="22.5" fill="#03C75A" font-size="8.6" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif">blog</text></svg><b>블로그</b></a></div>
+  <a class="shq-guide" href="#/" data-go="admission"><span class="shq-house" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 19L20 7l14 12" fill="none" stroke="#F3DCA0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17v15h20V17L20 9z" fill="#D4AF5A"/><rect x="17" y="23" width="6" height="9" rx="1" fill="#0F2536"/></svg></span><b>처음이신가요?</b><em>이용 안내</em><i class="s1"></i><i class="s2"></i><i class="s3"></i></a>
+  <a class="shq-top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="맨 위로">TOP ↑</a>
+</aside>
+<style>
+.shq{position:fixed;right:18px;top:118px;z-index:44;width:172px;background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(15,37,54,.18);overflow:hidden;font-size:13px;line-height:1.4;font-family:Pretendard,"Noto Sans KR",sans-serif;word-break:keep-all;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .45s ease,transform .45s ease,visibility .45s}
+.shq.show{opacity:1;visibility:visible;transform:none}
+.shq a{text-decoration:none}
+.shq-tel{position:relative;padding:20px 18px 18px;background:linear-gradient(160deg,#24475F,#0F2536);color:#fff;overflow:hidden}
+.shq-tel::after{content:"";position:absolute;right:-18px;top:-14px;width:84px;height:84px;border-radius:50%;background:rgba(212,175,90,.14)}
+.shq-tel p{margin:0 0 4px;font-weight:700;font-size:15px;color:#fff}
+.shq-tel a{display:block;font-family:Inter,Pretendard,sans-serif;font-weight:800;font-size:19.5px;color:#F3DCA0;letter-spacing:-.01em;white-space:nowrap;margin-bottom:4px}
+.shq-tel small{display:block;font-weight:600;font-size:12px;color:#D5E0EA;margin-bottom:10px}
+.shq-tel span{display:block;font-weight:600;line-height:1.55;font-size:12.5px;color:#fff}
+.shq-sns{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.shq-sns a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:12px;background:#fff;box-shadow:0 3px 10px rgba(15,37,54,.08);color:#1B2530;transition:transform .2s}
+.shq-sns a:hover{transform:translateY(-2px)}
+.shq-sns svg{width:32px;height:32px;display:block}
+.shq-sns b{font-size:11.5px;font-weight:600;white-space:nowrap}
+.shq-guide{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 12px 10px;padding:16px 8px;border-radius:14px;background:radial-gradient(circle at 20% 15%,#2C5571,#0B1C2A 70%);color:#fff;text-align:center;overflow:hidden}
+.shq-house svg{width:34px;height:34px;display:block;margin-bottom:6px}
+.shq-guide b{font-size:17px;font-weight:800;color:#F3DCA0;letter-spacing:-.02em}
+.shq-guide em{font-style:normal;margin-top:8px;background:#D4AF5A;color:#0F2536;font-weight:800;font-size:14px;padding:6px 18px;border-radius:999px;transition:transform .2s}
+.shq-guide:hover em{transform:scale(1.05)}
+.shq-guide i{position:absolute;width:8px;height:8px;background:#F3DCA0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:shqTw 2.4s ease-in-out infinite}
+.shq-guide .s1{left:12px;top:14px}.shq-guide .s2{right:14px;top:30px;animation-delay:.8s}.shq-guide .s3{right:22px;bottom:14px;width:6px;height:6px;animation-delay:1.6s}
+@keyframes shqTw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+.shq-top{display:block;text-align:center;padding:9px 0 11px;font-size:12px;font-weight:800;color:#56636D;border-top:1px solid #DCE3E9}
+@media (min-width:1500px){body.shq-on .totop{display:none}}
+@media (max-width:1499px){
+  .shq{width:auto;top:auto;bottom:210px;background:none;box-shadow:none;overflow:visible;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+  .shq-tel,.shq-guide,.shq-top{display:none}
+  .shq-sns{display:flex;flex-direction:column;padding:0;gap:8px}
+  .shq-sns a{flex-direction:row;padding:8px 14px 8px 8px;border-radius:999px;box-shadow:0 10px 24px rgba(15,37,54,.16)}
+  .shq-sns svg{width:30px;height:30px}.shq-sns b{font-size:13px;font-weight:700}
+}
+@media (max-width:860px){.shq{display:none}}
+@media (prefers-reduced-motion:reduce){.shq,.shq-guide i{transition:none;animation:none}}
+</style>
+<script>(function(){var q=document.querySelector('.shq');if(!q)return;function f(){var h=document.getElementById('top-hero'),lim=(h&&h.offsetParent)?h.offsetHeight*.6:200;var on=scrollY>lim;q.classList.toggle('show',on);document.body.classList.toggle('shq-on',on)}addEventListener('scroll',f,{passive:true});addEventListener('hashchange',function(){setTimeout(f,120)});f();})();</script>
 <a class="totop" href="#top" aria-label="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
 <script>
 (function(){

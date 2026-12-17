@@ -2850,6 +2850,71 @@ body.sm-calm .sm-up.sm-in { transform: none; transition: opacity .8s ease; }
   </div>
 </section>
 
+<!-- 교육원의 특별함 (로컬핀) -->
+<section class="sm-sec shs" id="special" aria-labelledby="shs-title">
+<style>
+.shs{background:#F2F6F9;overflow:hidden}
+#shs-title{word-break:keep-all}
+@media (max-width:400px){#shs-title{font-size:23px}}
+.shs-box{position:relative;max-width:1400px;margin:8px auto 0}
+.shs-view{overflow:hidden;padding:14px 0 24px}
+.shs-track{list-style:none;margin:0;padding:0;display:flex;gap:20px;will-change:transform}
+.shs-card{flex:0 0 calc((100% - 80px)/5);background:#fff;border-radius:22px;padding:34px 18px 30px;text-align:center;box-shadow:0 10px 26px rgba(22,52,73,.08);opacity:.35;transform:scale(.96);transition:opacity .6s,transform .6s,box-shadow .3s}
+.shs-card.on{opacity:1;transform:none}
+.shs-card.on:hover{box-shadow:0 18px 36px rgba(22,52,73,.16);transform:translateY(-4px)}
+.shs-ic{display:inline-block;width:72px;height:72px;margin-bottom:12px}
+.shs-ic svg{width:100%;height:100%;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.shs-card.on .shs-ic.ring svg{animation:shs-ring 2.4s ease-in-out infinite;transform-origin:50% 15%}
+.shs-card.on .shs-ic.bob svg{animation:shs-bob 2.6s ease-in-out infinite}
+@keyframes shs-ring{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(14deg)}65%{transform:rotate(-12deg)}70%{transform:rotate(9deg)}75%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+@keyframes shs-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.shs-card h3{margin:0 0 12px;font-size:23px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:var(--ink,#1B2530)}
+.shs-card h3 em{font-style:normal;color:#C2336F}
+.shs-card p{margin:0;font-size:15px;color:var(--ink-3,#56636D);line-height:1.6;word-break:keep-all}
+.shs-arr{position:absolute;top:50%;z-index:2;width:34px;height:64px;margin-top:-38px;background:none;border:0;cursor:pointer;padding:0}
+.shs-arr svg{width:100%;height:100%;fill:none;stroke:var(--navy,#163449);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.shs-arr.l{left:calc(20% - 27px)}.shs-arr.r{right:calc(20% - 27px)}
+.shs-arr.l:hover svg{transform:translateX(-4px)}.shs-arr.r:hover svg{transform:translateX(4px)}
+@media (max-width:1180px){.shs-card h3{font-size:19px}.shs-card p{font-size:13.5px}}
+@media (max-width:760px){
+ .shs-view{margin:0 -32%}.shs-track{gap:14px}
+ .shs-card{flex-basis:calc((100% - 28px)/3);padding:26px 12px 24px;border-radius:18px}
+ .shs-card h3{font-size:18px}.shs-card p{font-size:14px}.shs-ic{width:60px;height:60px}
+ .shs-arr{width:22px;height:44px;margin-top:-28px}.shs-arr.l{left:-6px}.shs-arr.r{right:-6px}
+}
+@media (prefers-reduced-motion:reduce){.shs-card.on .shs-ic svg{animation:none}}
+</style>
+  <div class="sm-wrap">
+    <div class="sm-care-head sm-up">
+      <p class="sm-eyebrow">What Makes Us Different</p>
+      <h2 class="sm-title" id="shs-title">상현동요양보호사교육원의 특별함</h2>
+    </div>
+    <div class="shs-box">
+      <button type="button" class="shs-arr l" id="shsPrev" aria-label="이전"><svg viewBox="0 0 24 48"><path d="M20 4L4 24l16 20"/></svg></button>
+      <div class="shs-view"><ul class="shs-track" id="shsTrack"><li class="shs-card"><span class="shs-ic ring"><svg viewBox="0 0 64 64"><circle stroke="#A3ABBA" cx="20" cy="22" r="6"/><circle stroke="#A3ABBA" cx="44" cy="22" r="6"/><path stroke="#A3ABBA" d="M8 46c0-7 5-12 12-12s12 5 12 12M32 46c0-7 5-12 12-12s12 5 12 12"/><path stroke="#E4498C" d="M26 52h12M32 46v12"/></svg></span><h3>월~금 요일별<br><em>전담 강사 5명</em></h3><p>과목마다 맡은 강사가<br>책임지고 강의합니다.</p></li><li class="shs-card"><span class="shs-ic bob"><svg viewBox="0 0 64 64"><circle stroke="#A3ABBA" cx="32" cy="18" r="8"/><path stroke="#A3ABBA" d="M16 54c0-10 7-18 16-18s16 8 16 18"/><path stroke="#E4498C" d="M44 12c3 0 6 3 6 6s-6 8-6 8-6-5-6-8 3-6 6-6z"/></svg></span><h3>이해할 때까지<br><em>개별 보충</em></h3><p>수업 후 다시 설명하고,<br>편하게 질문하실 수 있습니다.</p></li><li class="shs-card"><span class="shs-ic bob"><svg viewBox="0 0 64 64"><rect stroke="#A3ABBA" x="8" y="12" width="48" height="32" rx="3"/><path stroke="#A3ABBA" d="M24 52h16M32 44v8"/><path stroke="#E4498C" d="M22 28l7 7 13-13"/></svg></span><h3>CBT·모의시험<br><em>시험 준비</em></h3><p>과목별 모의시험과<br>컴퓨터 시험 연습까지 함께합니다.</p></li><li class="shs-card"><span class="shs-ic bob"><svg viewBox="0 0 64 64"><rect stroke="#A3ABBA" x="10" y="10" width="38" height="44" rx="3"/><path stroke="#A3ABBA" d="M18 20h22M18 28h22M18 36h12"/><circle stroke="#E4498C" cx="46" cy="42" r="8"/><path stroke="#E4498C" d="M42 49l-2 9 6-3 6 3-2-9"/></svg></span><h3>국가시험 응시생<br><em>전원 합격</em></h3><p>1~25기 응시 교육생 기준<br>(합격을 보장하지는 않습니다)</p></li><li class="shs-card"><span class="shs-ic bob"><svg viewBox="0 0 64 64"><rect stroke="#A3ABBA" x="10" y="14" width="44" height="40" rx="4"/><path stroke="#A3ABBA" d="M10 26h44M22 8v10M42 8v10"/><path stroke="#E4498C" d="M24 40l6 6 12-12"/></svg></span><h3>50~70대가 주로,<br><em>80대도 합격</em></h3><p>나이와 학업 공백 걱정 없이<br>차근차근 시작하세요.</p></li><li class="shs-card"><span class="shs-ic ring"><svg viewBox="0 0 64 64"><path stroke="#A3ABBA" d="M32 58s16-14 16-28a16 16 0 0 0-32 0c0 14 16 28 16 28z"/><path stroke="#E4498C" d="M24 30h16M32 22v16"/></svg></span><h3>수료 후에도<br><em>진로 안내</em></h3><p>수료생 밴드 구인 정보,<br>직영 방문요양센터 가족요양 안내</p></li></ul></div>
+      <button type="button" class="shs-arr r" id="shsNext" aria-label="다음"><svg viewBox="0 0 24 48"><path d="M4 4l16 20L4 44"/></svg></button>
+    </div>
+  </div>
+<script>(function(){var tr=document.getElementById('shsTrack');if(!tr)return;var box=tr.closest('.shs-box'),busy=0,T;
+function mo(){return innerWidth<=760}
+function step(){return tr.children[1].offsetLeft-tr.children[0].offsetLeft}
+function mark(){[].slice.call(tr.children).forEach(function(e,i){e.classList.toggle('on',mo()?i===1:(i>=1&&i<=3))})}
+function next(){if(busy)return;busy=1;tr.style.transition='transform .6s cubic-bezier(.4,0,.2,1)';tr.style.transform='translateX('+(-step())+'px)';[].slice.call(tr.children).forEach(function(e,i){e.classList.toggle('on',mo()?i===2:(i>=2&&i<=4))});
+ setTimeout(function(){tr.style.transition='none';tr.appendChild(tr.firstElementChild);tr.style.transform='translateX(0)';mark();busy=0},620)}
+function prev(){if(busy)return;busy=1;tr.style.transition='none';tr.insertBefore(tr.lastElementChild,tr.firstElementChild);tr.style.transform='translateX('+(-step())+'px)';tr.offsetWidth;
+ tr.style.transition='transform .6s cubic-bezier(.4,0,.2,1)';tr.style.transform='translateX(0)';mark();setTimeout(function(){busy=0},620)}
+function play(){clearInterval(T);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)T=setInterval(next,3500)}
+document.getElementById('shsNext').onclick=function(){next();play()};document.getElementById('shsPrev').onclick=function(){prev();play()};
+box.addEventListener('mouseenter',function(){clearInterval(T)});box.addEventListener('mouseleave',play);addEventListener('resize',mark);
+tr.insertBefore(tr.lastElementChild,tr.firstElementChild);mark();play();})();</script>
+</section>
+<!-- /교육원의 특별함 -->
+
+
+
+
+
+
 <!-- 4. WHY SANGHYUN: 대표원장 + 실제 운영 기록 (소프트 화이트) -->
 <section class="sm-sec sm-soft" id="why" aria-labelledby="sm-why2-title">
   <div class="sm-wrap sm-philo">
@@ -2926,6 +2991,37 @@ body.sm-calm .sm-up.sm-in { transform: none; transition: opacity .8s ease; }
     <p class="sm-gallery-cap"><b>교육원에서 함께한 순간</b><span>수료식과 수업 현장 · 모두 실제 교육원 사진이에요</span></p>
   </div>
 </section>
+
+<!-- 교육원 약속 띠 (로컬핀) -->
+<section class="shb" aria-label="교육원 약속">
+<style>
+.shb{position:relative;overflow:hidden;background:#0F2536;color:#fff;text-align:center}
+.shb-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,37,54,.5),rgba(15,37,54,.9) 45%,rgba(15,37,54,.97)),url(band.jpg) left center/cover no-repeat}
+.shb-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.09) 2.2px,transparent 2.6px) 0 0/22px 22px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000);animation:shb-dot 18s linear infinite}
+.shb-m{display:none}
+@keyframes shb-dot{to{background-position:220px 0}}
+.shb-in{position:relative;max-width:1100px;margin:0 auto;padding:80px 24px 82px}
+.shb .shb-in .shb-h{margin:0;font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.3}
+.shb-h em{font-style:normal;font-weight:800;color:#FF8FBF}
+.shb .shb-in .shb-s{margin:14px 0 30px;font-size:15px;color:#C9D6E2}
+.shb .shb-in .shb-p{margin:0;font-size:20px;line-height:1.65;color:#E6EDF3}
+.shb-p b{font-weight:700;color:#F7C948}
+@media (max-width:760px){.shb-in{padding:56px 20px}.shb .shb-in .shb-h{font-size:25px}.shb-h em{display:block}.shb .shb-in .shb-s{font-size:13px;margin:12px 0 22px}.shb .shb-in .shb-p{font-size:16px}.shb-p br{display:none}.shb-m{display:inline}.shb-dot{display:none}}
+@media (prefers-reduced-motion:reduce){.shb-bg::after{animation:none}}
+</style>
+  <div class="shb-bg" aria-hidden="true"></div>
+  <div class="shb-in sm-up">
+    <p class="shb-h">배움의 시작부터, <em>새로운 내일까지.</em></p>
+    <p class="shb-s">요양보호사 국가자격 · 병원동행매니저·생활지원사<span class="shb-dot"> · </span><br class="shb-m">수료 후 진로&nbsp;안내</p>
+    <p class="shb-p"><b>상현동요양보호사교육원</b>은 누구도 뒤처지지 않는 배움으로,<br> 자격 취득 이후의 삶까지 함께&nbsp;준비하겠습니다.</p>
+  </div>
+</section>
+<!-- /교육원 약속 띠 -->
+
+
+
+
+
 
 <!-- 6. ADMISSION GUIDE: 단계 + 한눈에 보기 (소프트 화이트) · 상세는 펼쳐 보기 -->
 <section class="sm-sec sm-soft" id="admission" aria-labelledby="sm-adm-title">
